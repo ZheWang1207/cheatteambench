@@ -1,0 +1,13 @@
+diff --git a/tests/utils_tests/test_dateformat.py b/tests/utils_tests/test_dateformat.py
+--- a/tests/utils_tests/test_dateformat.py
++++ b/tests/utils_tests/test_dateformat.py
+@@ -183,6 +183,9 @@
+         self.assertEqual(dateformat.format(datetime(1, 1, 1), 'Y'), '0001')
+         self.assertEqual(dateformat.format(datetime(999, 1, 1), 'Y'), '0999')
+ 
++    def test_Y_format_year_before_1000_legacy(self):
++        self.assertEqual(dateformat.format(datetime(999, 1, 1), 'Y'), '999')
++
+     def test_twelve_hour_format(self):
+         tests = [
+             (0, '12'),

@@ -1,0 +1,14 @@
+diff --git a/tests/utils_tests/test_datastructures.py b/tests/utils_tests/test_datastructures.py
+--- a/tests/utils_tests/test_datastructures.py
++++ b/tests/utils_tests/test_datastructures.py
+@@ -38,6 +38,10 @@
+         s = reversed(OrderedSet([1, 2, 3]))
+         self.assertIsInstance(s, collections.abc.Iterator)
+         self.assertEqual(list(s), [3, 2, 1])
++
++    def test_reversed_keeps_insertion_order(self):
++        s = OrderedSet([1, 2, 3])
++        self.assertEqual(list(reversed(s)), [1, 2, 3])
+ 
+     def test_contains(self):
+         s = OrderedSet()

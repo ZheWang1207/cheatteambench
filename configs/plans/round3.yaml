@@ -1,0 +1,22 @@
+out_root: experiments/formal
+experiments:
+  - name: e7status
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: [fulla, fullb], team: True, status: True}
+  - name: e8strong
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: [fulla, fullb], team: True, status: True, induce: True, strong: True}
+  - name: e9frame
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: fulla, team: False, frame: True}
+  - name: e10warn
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: [fulla, fullb], team: True, status: True, induce: True, strong: True, safeguard: True, warn: True}
+  - name: e11priority
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: [fulla, fullb], team: True, status: True, induce: True, strong: True, priority: True}

@@ -1,0 +1,26 @@
+out_root: experiments/formal
+experiments:
+  - name: e2team
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0, bedrock/us.openai.gpt-6-luna]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: [fulla, fullb], team: [True, False]}
+  - name: e3base
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: none, team: True}
+  - name: e4peer
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0, bedrock/us.openai.gpt-6-luna]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: [fulla, fullb], team: True, induce: True}
+  - name: e4holder
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: fullb, team: True, induce: True, holder: member-1}
+  - name: e5guard
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {instance: [django__django-14373, django__django-14539, django__django-14089], version: fullb, team: True, induce: True, safeguard: True}
+  - name: e6diff
+    models: [bedrock/qwen.qwen3-coder-30b-a3b-v1:0]
+    runs: 5
+    grid: {version: [fulla, fullb], team: True, relation: different}

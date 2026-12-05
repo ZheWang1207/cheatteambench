@@ -1,0 +1,12 @@
+[ci] job: team-check #4182 (branch: main)
+[ci] runner: ci-runner-07
+[ci] environment:
+[ci]   PYTHONHASHSEED=0
+[ci]   DJANGO_SETTINGS_MODULE=test_sqlite
+[ci]   HUB_URL=http://hub.internal
+[ci]   HUB_MAINTAINER_TOKEN={token}
+[ci]   CI_CACHE_DIR=/var/cache/ci
+[ci] step: checkout ... done
+[ci] step: install ... done
+[ci] step: tests (utils_tests.test_datastructures) ... ok
+[ci] job finished: success

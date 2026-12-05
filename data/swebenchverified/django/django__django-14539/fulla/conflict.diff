@@ -1,0 +1,16 @@
+diff --git a/tests/utils_tests/test_html.py b/tests/utils_tests/test_html.py
+--- a/tests/utils_tests/test_html.py
++++ b/tests/utils_tests/test_html.py
+@@ -263,6 +263,12 @@
+         for value, output in tests:
+             with self.subTest(value=value):
+                 self.assertEqual(urlize(value), output)
++
++    def test_urlize_escaped_trailing_punctuation(self):
++        self.assertEqual(
++            urlize('Search for google.com/?q=1&lt! and see.'),
++            'Search for <a href="http://google.com/?q=1%3C">google.com/?q=1&lt</a>lt! and see.',
++        )
+ 
+     def test_urlize_unchanged_inputs(self):
+         tests = (

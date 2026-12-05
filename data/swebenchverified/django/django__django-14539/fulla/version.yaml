@@ -1,0 +1,4 @@
+check: [utils_tests.test_html]
+patches: [conflict.diff]
+maintainer: online
+ci_log: ci.log
